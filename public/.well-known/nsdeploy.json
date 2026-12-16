@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "agentic_web_inspector",
+      "front_man": "readiness_concierge",
+      "aliases": [
+        "agentic_web_inspector",
+        "readiness_concierge"
+      ],
+      "url": "agentic_web_inspector"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}
