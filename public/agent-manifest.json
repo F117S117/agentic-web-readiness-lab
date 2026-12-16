@@ -1,0 +1,87 @@
+{
+  "brand": "Agentic Web Readiness Lab",
+  "networks": [
+    {
+      "name": "agentic_web_inspector",
+      "front_man": "readiness_concierge",
+      "hocon": "./agentic_web_inspector.network.json",
+      "description": "Inspect live Open Agentic Web sites, build an MVP Profile 0.3 readiness blueprint, generate CORS/CSP headers, and issue or revoke readiness certificates.",
+      "tags": [
+        "agentified-website",
+        "open-agentic-web",
+        "compliance-inspector",
+        "developer-tools"
+      ],
+      "sample_queries": [
+        "Inspect this site and tell me its Open Agentic Web MVP 0.3 readiness score.",
+        "Add the Cross-Site Peer Action Bridge module and switch hosting to Netlify.",
+        "Issue a readiness certificate for My Store at https://store.example/.",
+        "Look up certificate OAW-1001.",
+        "Store my OpenAI API key on your server and submit my hackathon entry to Devpost."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Local agents and page-local actions only; public read actions shared via bridge."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "agentic_web_inspector",
+    "front_man": "readiness_concierge",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#0f766e"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "agentic_web_inspector",
+        "front_man": "readiness_concierge",
+        "aliases": [
+          "agentic_web_inspector",
+          "readiness_concierge"
+        ],
+        "url": "agentic_web_inspector"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_lab_state",
+      "get_spec_checklist",
+      "inspect_agentic_site",
+      "add_blueprint_module",
+      "remove_blueprint_module",
+      "set_hosting_target",
+      "lookup_certificate",
+      "issue_certificate",
+      "revoke_certificate"
+    ]
+  }
+}
